@@ -19,6 +19,8 @@ return {
       "snacks_dashboard",
       "codediff",
       "codediff-explorer",
+      "sqmeow-result",
+      "sqmeow-structure",
     },
     colorcolumn = "120",
   },

@@ -58,6 +58,23 @@ return {
     { "<leader>Ds", "<cmd>Sqmeow scratch<cr>", desc = "New Scratchpad" },
   },
   init = function()
+    -- sqmeow links its plain-text groups (result cells, drawer names, dialog values) to `Normal`,
+    -- which carries an opaque bg. Under dim_inactive, or in a float, that text keeps Normal's
+    -- background while the window around it doesn't, so every cell looks highlighted. Taking just
+    -- Normal's fg lets the window's own background show through. sqmeow defines its groups with
+    -- `default = true`, so these win, including after it re-applies them on ColorScheme.
+    local function fix_text_highlights()
+      local fg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).fg
+      for _, group in ipairs({ "SqmeowText", "SqmeowFormValue", "SqmeowDisconnected" }) do
+        vim.api.nvim_set_hl(0, group, { fg = fg })
+      end
+    end
+    fix_text_highlights()
+    vim.api.nvim_create_autocmd("ColorScheme", {
+      group = vim.api.nvim_create_augroup("sqmeow_highlights", { clear = true }),
+      callback = fix_text_highlights,
+    })
+
     -- InsertEnter catches connecting, or switching connections with `u`, after the buffer opened.
     vim.api.nvim_create_autocmd({ "BufEnter", "InsertEnter" }, {
       group = vim.api.nvim_create_augroup("sqmeow_dadbod", { clear = true }),
