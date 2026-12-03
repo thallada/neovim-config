@@ -1,6 +1,13 @@
 return {
-  "mrjones2014/smart-splits.nvim",
-  event = "VeryLazy",
+  "smart-splits-nvim/smart-splits.nvim",
+  -- must not be lazy-loaded: the tmux backend sets @pane-is-vim on load
+  lazy = false,
+  dependencies = {
+    { "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+  },
+  opts = {
+    mux = { backend = "smart-splits-backend-tmux" },
+  },
   keys = {
     {
       "<A-h>",
